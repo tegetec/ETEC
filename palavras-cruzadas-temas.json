@@ -1,0 +1,118 @@
+{
+  "themes": [
+    {
+      "id": "t_1780592087229",
+      "name": "Reino Protista",
+      "words": [
+        {
+          "word": "Protista",
+          "clue": "Reino de eucariontes simples"
+        },
+        {
+          "word": "Giárdia",
+          "clue": "Parasita intestinal"
+        },
+        {
+          "word": "Paramécio",
+          "clue": "Locomoção por cílios"
+        },
+        {
+          "word": "Alga",
+          "clue": "Realiza fotossíntese"
+        },
+        {
+          "word": "Plâncton",
+          "clue": "Vive suspenso na água"
+        },
+        {
+          "word": "Malária",
+          "clue": "Causada por Plasmodium"
+        },
+        {
+          "word": "Leishmaniose",
+          "clue": "Transmitida por insetos"
+        },
+        {
+          "word": "Toxoplasmose",
+          "clue": "Associada ao Toxoplasma"
+        }
+      ]
+    },
+    {
+      "id": "t_1780592098798",
+      "name": "Ciclo da Água",
+      "words": [
+        {
+          "word": "EVAPORACAO",
+          "clue": "Água líquida vira vapor"
+        },
+        {
+          "word": "Condensação",
+          "clue": "Vapor forma nuvens"
+        },
+        {
+          "word": "Precipitação",
+          "clue": "Queda da água das nuvens"
+        },
+        {
+          "word": "Infiltração",
+          "clue": "Água penetra no solo"
+        },
+        {
+          "word": "Transpiração",
+          "clue": "Perda de água pelas plantas"
+        },
+        {
+          "word": "Chuva",
+          "clue": "Precipitação mais comum"
+        },
+        {
+          "word": "Bioacumulação",
+          "clue": "Acúmulo de substâncias em um organismo"
+        },
+        {
+          "word": "Biomagnificação",
+          "clue": "Aumento de contaminantes na cadeia alimentar"
+        }
+      ]
+    },
+    {
+      "id": "t_1780592118685",
+      "name": "Biologia Celular",
+      "words": [
+        {
+          "word": "Célula",
+          "clue": "Unidade básica da vida"
+        },
+        {
+          "word": "Membrana",
+          "clue": "Envolve a célula"
+        },
+        {
+          "word": "Núcleo",
+          "clue": "Contém o DNA"
+        },
+        {
+          "word": "Citoplasma",
+          "clue": "Preenche o interior celular"
+        },
+        {
+          "word": "Mitocôndria",
+          "clue": "Produz energia"
+        },
+        {
+          "word": "Ribossomo",
+          "clue": "Fabrica proteínas"
+        },
+        {
+          "word": "Lisossomo",
+          "clue": "Realiza digestão celular"
+        },
+        {
+          "word": "DNA",
+          "clue": "Armazena informações genéticas"
+        }
+      ]
+    }
+  ]
+}
