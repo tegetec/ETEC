@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0043)file:///C:/Users/gleds/Downloads/index.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Palavras Cruzadas</title>
 <style>
@@ -874,12 +874,12 @@ body::before {
 <div id="toast"></div>
 
 <!-- Notification -->
-<div id="notif"></div>
+<div id="notif" class="notif"></div>
 
 <!-- Victory Overlay -->
 <div class="overlay" id="overlay-victory">
   <div class="modal">
-    <div style="font-size:2.5rem; margin-bottom:10px;">&#127942;</div>
+    <div style="font-size:2.5rem; margin-bottom:10px;">🏆</div>
     <div class="modal-title">Parabéns!</div>
     <div class="modal-sub" id="v-player"></div>
     <div class="modal-time" id="v-time"></div>
@@ -895,12 +895,12 @@ body::before {
 <!-- ═══════════════════════════════════════
      PAGE: THEMES
 ═══════════════════════════════════════ -->
-<div class="page" id="page-themes">
+<div class="page active" id="page-themes">
   <div class="themes-header">
     <div class="wordmark">PALAVRAS CRUZADAS</div>
     <div class="wordmark-sub">Professor: Tiago Agusto Donegatti — ETEC</div>
   </div>
-  <div class="themes-grid" id="themes-grid"></div>
+  <div class="themes-grid" id="themes-grid"><div class="empty-msg" style="grid-column:1/-1">Nenhum tema cadastrado.<br>Acesse <b>#adm</b> para criar temas.</div></div>
   <div class="themes-footer">
     <button class="btn btn-ghost" onclick="nav_ranking()">Ranking</button>
   </div>
@@ -930,7 +930,7 @@ body::before {
 <div class="page" id="page-game">
   <div class="game-topbar">
     <div class="topbar-left">
-      <button class="btn btn-ghost" style="padding:8px 16px;font-size:0.72rem;" onclick="nav_themes()">&#8592; Temas</button>
+      <button class="btn btn-ghost" style="padding:8px 16px;font-size:0.72rem;" onclick="nav_themes()">← Temas</button>
       <div class="game-title-small">PALAVRAS CRUZADAS</div>
     </div>
     <div class="topbar-center">
@@ -986,7 +986,7 @@ body::before {
       <div class="wordmark" style="font-size:1.8rem;">Ranking</div>
       <div class="wordmark-sub">Melhores tempos</div>
     </div>
-    <button class="btn btn-ghost" onclick="nav_themes()">&#8592; Temas</button>
+    <button class="btn btn-ghost" onclick="nav_themes()">← Temas</button>
   </div>
   <div class="ranking-tabs" id="ranking-tabs"></div>
   <div class="ranking-list" id="ranking-list"></div>
@@ -1024,11 +1024,11 @@ body::before {
       <div class="admin-panel">
         <div class="admin-panel-title">Exportar / Importar</div>
         <div class="io-row">
-          <button class="btn btn-ghost" style="font-size:0.72rem;padding:10px;" onclick="adm_export('temas')">Exportar Temas (JSON)</button>
-          <button class="btn btn-ghost" style="font-size:0.72rem;padding:10px;" onclick="adm_export('ranking')">Exportar Ranking (JSON)</button>
+          <button class="btn btn-ghost" style="font-size:0.72rem;padding:10px;" onclick="adm_export(&#39;temas&#39;)">Exportar Temas (JSON)</button>
+          <button class="btn btn-ghost" style="font-size:0.72rem;padding:10px;" onclick="adm_export(&#39;ranking&#39;)">Exportar Ranking (JSON)</button>
           <div class="sep"></div>
           <input type="file" id="import-input" accept=".json" style="display:none" onchange="adm_import(event)">
-          <button class="btn btn-ghost" style="font-size:0.72rem;padding:10px;" onclick="document.getElementById('import-input').click()">Importar JSON</button>
+          <button class="btn btn-ghost" style="font-size:0.72rem;padding:10px;" onclick="document.getElementById(&#39;import-input&#39;).click()">Importar JSON</button>
         </div>
       </div>
     </div>
@@ -1052,6 +1052,9 @@ body::before {
 // ─────────────────────────────────────────
 let S = { themes:[], ranking:[] };
 
+// URL do JSON de temas — mesmo repositório, mesmo diretório
+const TEMAS_JSON_URL = 'palavras-cruzadas-temas.json';
+
 function loadS(){
   try { const d=localStorage.getItem('cw_store'); if(d) S=JSON.parse(d); }
   catch(e){}
@@ -1059,6 +1062,28 @@ function loadS(){
   if(!S.ranking) S.ranking=[];
 }
 function saveS(){ localStorage.setItem('cw_store', JSON.stringify(S)); }
+
+// Carrega temas do JSON externo e mescla com os do localStorage.
+// Temas do JSON sempre sobrescrevem/atualizam pelo id; temas locais
+// criados no admin que não existam no JSON são preservados.
+async function loadTemasFromJSON(){
+  try {
+    const resp = await fetch(TEMAS_JSON_URL + '?v=' + Date.now());
+    if(!resp.ok) return;
+    const data = await resp.json();
+    if(!Array.isArray(data.themes)) return;
+
+    // Mescla: JSON tem prioridade pelo id
+    const jsonIds = new Set(data.themes.map(t=>t.id));
+    // Remove locais que existem no JSON (serão substituídos)
+    S.themes = S.themes.filter(t => !jsonIds.has(t.id));
+    // Adiciona todos do JSON no início
+    S.themes = [...data.themes, ...S.themes];
+    saveS();
+  } catch(e){
+    console.warn('Não foi possível carregar temas do JSON:', e);
+  }
+}
 
 // ─────────────────────────────────────────
 // GAME STATE
@@ -1862,7 +1887,19 @@ function _notify(msg,err=false){
 }
 
 // ─────────────────────────────────────────
-// SEED DEFAULT DATA
+// INIT
+// ─────────────────────────────────────────
+async function init(){
+  loadS();
+  route();
+  await loadTemasFromJSON();
+  const activePage = document.querySelector('.page.active');
+  if(activePage && activePage.id === 'page-themes') renderThemes();
+}
+init();
+
+// ─────────────────────────────────────────
+// SEED DEFAULT DATA (mantido apenas para referência, não é mais chamado)
 // ─────────────────────────────────────────
 function seedData(){
   if(S.themes.length) return;
@@ -1891,13 +1928,6 @@ function seedData(){
   saveS();
 }
 
-// ─────────────────────────────────────────
-// INIT
-// ─────────────────────────────────────────
-loadS();
-seedData();
-route();
-
 // Re-focus hidden input when clicking grid area
 document.addEventListener('click', e=>{
   if(e.target.closest('#crossword-grid')||e.target.closest('.clue-item')){
@@ -1905,5 +1935,6 @@ document.addEventListener('click', e=>{
   }
 });
 </script>
-</body>
-</html>
+
+
+</body></html>
