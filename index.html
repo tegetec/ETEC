@@ -1903,28 +1903,7 @@ init();
 // ─────────────────────────────────────────
 function seedData(){
   if(S.themes.length) return;
-  S.themes=[
-    { id:'t_natureza', name:'Natureza', words:[
-      {word:'Floresta', clue:'Grande área coberta de árvores'},
-      {word:'Oceano',   clue:'Imenso corpo de água salgada'},
-      {word:'Montanha', clue:'Grande elevação do terreno'},
-      {word:'Vulcao',   clue:'Abertura na crosta terrestre'},
-      {word:'Deserto',  clue:'Região árida com pouca chuva'},
-      {word:'Savana',   clue:'Bioma de gramíneas africanas'},
-      {word:'Mangue',   clue:'Ecossistema costeiro tropical'},
-      {word:'Glaciar',  clue:'Enorme massa de gelo em movimento'},
-    ]},
-    { id:'t_animais', name:'Animais', words:[
-      {word:'Jaguar',    clue:'Maior felino das Américas'},
-      {word:'Tucano',    clue:'Ave de bico colorido enormo'},
-      {word:'Capivara',  clue:'Maior roedor do mundo'},
-      {word:'Tamanduá',  clue:'Come formigas com língua longa'},
-      {word:'Arara',     clue:'Papagaio grande e colorido'},
-      {word:'Preguiça',  clue:'Mamífero lento que vive em árvores'},
-      {word:'Boto',      clue:'Golfinho cor-de-rosa da Amazônia'},
-      {word:'Anta',      clue:'Maior mamífero terrestre sul-americano'},
-    ]}
-  ];
+  S.themes=[];
   saveS();
 }
 
